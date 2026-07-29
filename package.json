@@ -1,0 +1,17 @@
+{
+  "name": "lovely-logistics",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lovely Logistics — bike delivery platform (customer app, rider app, admin dashboard)",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev:customer": "pnpm --filter @lovely/customer start",
+    "dev:rider": "pnpm --filter @lovely/rider start",
+    "dev:admin": "pnpm --filter @lovely/admin dev",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint"
+  }
+}
