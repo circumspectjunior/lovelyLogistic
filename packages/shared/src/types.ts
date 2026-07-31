@@ -1,112 +1,32 @@
-// Initial data-model type stubs for the 8 core tables (see plan.md §2).
-// These are hand-authored contracts; once Supabase tables exist in Phase 1,
-// generated DB types can supersede or refine these.
+// App-facing type aliases derived from the generated database schema.
+// The DB (database.types.ts) is the single source of truth; these give
+// friendly names for the row and enum types the apps work with.
 
-import type {
-  BikeStatus,
-  DeliveryStatus,
-  PackageSize,
-  PaymentMethod,
-  PaymentStatus,
-  ShiftStatus,
-} from "./enums";
+import type { Enums, Tables } from "./database.types";
 
+export type UUID = string;
 /** ISO-8601 timestamp string, e.g. "2026-07-29T12:00:00Z". */
 export type Timestamp = string;
-export type UUID = string;
 
-export interface GeoPoint {
-  lat: number;
-  lng: number;
-}
+// --- Row types (one per table) ---
+export type Admin = Tables<"admins">;
+export type Bike = Tables<"bikes">;
+export type Customer = Tables<"customers">;
+export type CustomerAddress = Tables<"customer_addresses">;
+export type Delivery = Tables<"deliveries">;
+export type DeliveryStatusEvent = Tables<"delivery_status_events">;
+export type Message = Tables<"messages">;
+export type Payment = Tables<"payments">;
+export type Rating = Tables<"ratings">;
+export type Rider = Tables<"riders">;
+export type Shift = Tables<"shifts">;
 
-export interface Address {
-  label?: string;
-  line: string;
-  point: GeoPoint;
-  contactName?: string;
-  contactPhone?: string;
-  notes?: string;
-}
-
-export interface Customer {
-  id: UUID;
-  fullName: string;
-  phone: string;
-  email?: string;
-  savedAddresses: Address[];
-  createdAt: Timestamp;
-}
-
-export interface Rider {
-  id: UUID;
-  fullName: string;
-  phone: string;
-  photoUrl?: string;
-  emergencyContact?: string;
-  employmentStatus: "active" | "suspended" | "terminated";
-  createdAt: Timestamp;
-}
-
-export interface Bike {
-  id: UUID;
-  plate: string;
-  status: BikeStatus;
-  lastMaintenanceAt?: Timestamp;
-}
-
-export interface Shift {
-  id: UUID;
-  riderId: UUID;
-  bikeId: UUID;
-  status: ShiftStatus;
-  startedAt: Timestamp;
-  endedAt?: Timestamp;
-  startChecklistPassed?: boolean;
-  endChecklistPassed?: boolean;
-  cashCollectedTotal?: number;
-}
-
-export interface Delivery {
-  id: UUID;
-  customerId: UUID;
-  riderId?: UUID;
-  paymentId?: UUID;
-  pickup: Address;
-  dropoff: Address;
-  packageSize: PackageSize;
-  packagePhotoUrl?: string;
-  status: DeliveryStatus;
-  /** Timestamp recorded each time status changes, keyed by status. */
-  statusTimestamps: Partial<Record<DeliveryStatus, Timestamp>>;
-  proofOfDeliveryUrl?: string;
-  createdAt: Timestamp;
-}
-
-export interface Payment {
-  id: UUID;
-  deliveryId: UUID;
-  method: PaymentMethod;
-  status: PaymentStatus;
-  amount: number; // in kobo (minor units)
-  currency: "NGN";
-  createdAt: Timestamp;
-}
-
-export interface Message {
-  id: UUID;
-  deliveryId: UUID;
-  sender: "customer" | "rider";
-  text: string;
-  createdAt: Timestamp;
-}
-
-export interface Rating {
-  id: UUID;
-  deliveryId: UUID;
-  customerId: UUID;
-  riderId: UUID;
-  stars: 1 | 2 | 3 | 4 | 5;
-  comment?: string;
-  createdAt: Timestamp;
-}
+// --- Enum unions ---
+export type BikeStatus = Enums<"bike_status">;
+export type DeliveryStatus = Enums<"delivery_status">;
+export type MessageSender = Enums<"message_sender">;
+export type PackageSize = Enums<"package_size">;
+export type PaymentMethod = Enums<"payment_method">;
+export type PaymentStatus = Enums<"payment_status">;
+export type RiderEmploymentStatus = Enums<"rider_employment_status">;
+export type ShiftStatus = Enums<"shift_status">;
