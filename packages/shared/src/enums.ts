@@ -1,29 +1,16 @@
-// Shared enums for the Lovely Logistics data model.
-// Kept as string-literal unions so they serialize cleanly to/from Postgres.
+// Runtime enum values, re-exported from the generated schema Constants so they
+// never drift from the database. Use these for iterating/validating; use the
+// type aliases in types.ts (DeliveryStatus, etc.) for typing.
 
-export const DELIVERY_STATUSES = [
-  "pending", // created, not yet matched to a rider
-  "assigned", // a rider accepted the job
-  "heading_to_pickup",
-  "picked_up",
-  "in_transit",
-  "delivered",
-  "cancelled",
-] as const;
-export type DeliveryStatus = (typeof DELIVERY_STATUSES)[number];
+import { Constants } from "./database.types";
 
-export const PAYMENT_METHODS = ["card", "transfer", "cash"] as const;
-export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
+const E = Constants.public.Enums;
 
-// Delivery-confirmed charging model: hold at booking, capture on delivery.
-export const PAYMENT_STATUSES = ["hold", "captured", "refunded", "failed"] as const;
-export type PaymentStatus = (typeof PAYMENT_STATUSES)[number];
-
-export const BIKE_STATUSES = ["available", "in_use", "maintenance", "broken"] as const;
-export type BikeStatus = (typeof BIKE_STATUSES)[number];
-
-export const SHIFT_STATUSES = ["active", "ended"] as const;
-export type ShiftStatus = (typeof SHIFT_STATUSES)[number];
-
-export const PACKAGE_SIZES = ["small", "medium", "large"] as const;
-export type PackageSize = (typeof PACKAGE_SIZES)[number];
+export const BIKE_STATUSES = E.bike_status;
+export const DELIVERY_STATUSES = E.delivery_status;
+export const MESSAGE_SENDERS = E.message_sender;
+export const PACKAGE_SIZES = E.package_size;
+export const PAYMENT_METHODS = E.payment_method;
+export const PAYMENT_STATUSES = E.payment_status;
+export const RIDER_EMPLOYMENT_STATUSES = E.rider_employment_status;
+export const SHIFT_STATUSES = E.shift_status;
